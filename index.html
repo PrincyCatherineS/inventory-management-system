@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Management System</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><span class="eyebrow">SMART STOCK CONTROL</span><h1>Inventory Management System</h1><p>Track products, monitor stock and identify items that need replenishment.</p></div><div class="header-chip">Live demo · Sample data</div></header>
+<main>
+<section class="stats"><article><span>Total products</span><strong id="total">0</strong></article><article><span>Units in stock</span><strong id="units">0</strong></article><article><span>Low-stock items</span><strong id="low">0</strong></article><article><span>Inventory value</span><strong id="value">₹0</strong></article></section>
+<section class="panel"><div class="panel-head"><div><h2>Product inventory</h2><p>Add products or update quantities. Changes are reflected immediately.</p></div><button id="addBtn">＋ Add product</button></div>
+<div class="tools"><input id="search" placeholder="Search product or category…" aria-label="Search products"><select id="filter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="healthy">Healthy stock</option><option value="out">Out of stock</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="bottom-grid"><article class="panel"><h2>Restock watch</h2><p>Items at or below their reorder level.</p><ul id="watch"></ul></article><article class="panel"><h2>How it works</h2><ol><li>Add a product with its price and quantity.</li><li>Set a reorder level for each product.</li><li>Use + / − to simulate sales or deliveries.</li><li>Check the low-stock watchlist before replenishing.</li></ol></article></section>
+</main>
+<dialog id="modal"><form method="dialog" id="productForm"><h2 id="formTitle">Add product</h2><label>Product name<input id="name" required maxlength="50"></label><label>Category<input id="category" required maxlength="40"></label><div class="two"><label>Unit price (₹)<input id="price" type="number" min="0" step="0.01" required></label><label>Quantity<input id="qty" type="number" min="0" step="1" required></label></div><label>Reorder level<input id="reorder" type="number" min="0" step="1" value="5" required></label><div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="submit">Save product</button></div></form></dialog>
+<footer>Student demonstration prototype · Data is stored locally in this browser only.</footer><script src="app.js"></script></body></html>
